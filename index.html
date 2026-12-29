@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream — That Never Let U Sleep | GATE EC &amp; IN Mastery</title>
+  <meta name="description" content="Dream — Complete GATE EC & IN preparation tracker with password lock, study streaks, token rewards, unlockable subjects, practice arena, and curated playlists." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230b101b'/%3E%3Cpath d='M6 18h4l3-8 4 16 4-13 3 9 3-4h3' fill='none' stroke='%2338bdf8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='9' r='2.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= LOGIN GATE ================= -->
+  <section id="loginGate" class="login-gate" aria-label="Dream login screen">
+    <div class="login-bg-art" aria-hidden="true">
+      <svg class="login-wave-svg" viewBox="0 0 1200 320" preserveAspectRatio="none">
+        <path d="M0,180 C180,80 340,260 540,150 C740,40 920,250 1200,120" fill="none" stroke="url(#dreamGrad)" stroke-width="2.5" opacity="0.45" />
+        <path d="M0,220 C220,140 420,290 640,180 C860,70 1020,240 1200,160" fill="none" stroke="url(#dreamGrad2)" stroke-width="1.8" opacity="0.3" />
+        <defs>
+          <linearGradient id="dreamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="50%" stop-color="#818cf8" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+          <linearGradient id="dreamGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#10b981" />
+            <stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="dream-emblem large" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)" />
+            <path d="M7 22h5l3.5-9 4.5 18 4.5-15 3.5 10 3-4h6" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="34" cy="11" r="2.8" fill="#f59e0b" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="login-title">Dream</h1>
+          <p class="login-caption">that never let u sleep.</p>
+        </div>
+      </div>
+
+      <p class="login-desc">
+        GATE EC &amp; IN Mastery Portal — Video Lectures, Daily Streaks, Token Rewards &amp; Complete Preparation Vault.
+      </p>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <label class="field">
+          <span>Access Password</span>
+          <div class="password-input-wrap">
+            <input
+              id="passwordInput"
+              type="password"
+              inputmode="numeric"
+              autocomplete="current-password"
+              placeholder="Enter password to unlock..."
+              required
+            />
+            <button type="button" id="togglePasswordBtn" class="icon-btn-inline" aria-label="Show password">👁</button>
+          </div>
+        </label>
+        <p id="loginError" class="login-error" role="alert" hidden>Incorrect password. Please try again.</p>
+        <button type="submit" class="btn btn-primary btn-block">Unlock Dream →</button>
+      </form>
+
+      <div class="login-highlights">
+        <span>12 GATE Subjects</span>
+        <span>•</span>
+        <span>Token Unlock System</span>
+        <span>•</span>
+        <span>Streak Milestones</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APPLICATION ================= -->
+  <div id="appMain" class="app-shell" hidden>
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <div class="dream-emblem" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none">
+              <rect x="2" y="2" width="40" height="40" rx="12" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)" />
+              <path d="M7 22h5l3.5-9 4.5 18 4.5-15 3.5 10 3-4h6" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="34" cy="11" r="2.8" fill="#f59e0b" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <span class="brand-name">Dream</span>
+              <span class="badge-gate">GATE EC &amp; IN</span>
+            </div>
+            <p class="brand-caption">that never let u sleep.</p>
+          </div>
+        </div>
+
+        <nav id="mainNav" class="main-nav" aria-label="Primary sections">
+          <button type="button" class="nav-tab active" data-tab="dashboard">Dashboard</button>
+          <button type="button" class="nav-tab" data-tab="lectures">Video Lectures</button>
+          <button type="button" class="nav-tab" data-tab="practice">Practice &amp; PYQs</button>
+          <button type="button" class="nav-tab" data-tab="roadmap">Roadmap &amp; Resources</button>
+          <button type="button" class="nav-tab" data-tab="rewards">Rewards &amp; Milestones</button>
+        </nav>
+      </div>
+
+      <!-- Top Right: Streak + Tokens + Controls -->
+      <div class="topbar-right">
+        <button id="topStreakBtn" class="hud-pill streak-hud" type="button" title="View study streak, 16-week heatmap & log today's study (+10 tokens/day)">
+          <span class="hud-icon" id="topStreakFlame">🔥</span>
+          <span class="hud-text">
+            <strong id="topStreakCount">0d</strong>
+            <small id="topStreakLabel">Streak</small>
+          </span>
+        </button>
+
+        <button id="topTokensBtn" class="hud-pill token-hud" type="button" title="View token balance, milestones & unlock subjects">
+          <span class="hud-icon">🪙</span>
+          <span class="hud-text">
+            <strong id="topTokenCount">0</strong>
+            <small>Tokens</small>
+          </span>
+        </button>
+
+        <label class="speed-control" title="Playback speed for remaining watch time">
+          <select id="speedSelect" aria-label="Playback speed">
+            <option value="1">1.0×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5" selected>1.5×</option>
+            <option value="1.75">1.75×</option>
+            <option value="2">2.0×</option>
+          </select>
+        </label>
+
+        <button id="themeToggleBtn" class="btn btn-ghost btn-icon-only" type="button" title="Toggle Light/Dark Theme" aria-label="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button id="openBackupBtn" class="btn btn-ghost btn-icon-only" type="button" title="Backup, Restore & Daily Goal" aria-label="Backup and settings">
+          ⇅
+        </button>
+
+        <button id="lockSiteBtn" class="btn btn-ghost btn-sm" type="button" title="Lock website">
+          🔒 Lock
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= TAB 1: DASHBOARD ================= -->
+    <main class="main-content">
+      <section id="tab-dashboard" class="tab-panel active" aria-label="Dashboard">
+        <div class="hero-grid">
+          <!-- Overall Progress Ring Card -->
+          <article class="card hero-progress-card">
+            <div class="ring-layout">
+              <div class="progress-ring-wrap" aria-hidden="true">
+                <svg class="progress-ring-svg" viewBox="0 0 120 120">
+                  <circle class="ring-track" cx="60" cy="60" r="50" />
+                  <circle class="ring-fill" id="heroRingFill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                </svg>
+                <div class="ring-center">
+                  <strong id="heroOverallPct">0%</strong>
+                  <span>GATE Prep</span>
+                </div>
+              </div>
+
+              <div class="hero-progress-info">
+                <span class="eyebrow">Mission Progress</span>
+                <h2 id="heroCompletedHeadline">0 of 469 Items Completed</h2>
+                <p class="hero-subline" id="heroTimeSummary">0m watched · Target 2–3 videos/day</p>
+                <div class="hero-mini-grid">
+                  <div class="mini-kpi">
+                    <span>Unlocked</span>
+                    <strong id="kpiUnlocked">4 / 12</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span>Today</span>
+                    <strong id="kpiTodayCount">0 done</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span>Solved Qs</span>
+                    <strong id="kpiQuestions">0 / 36</strong>
+                  </div>
+                  <div class="mini-kpi">
+                    <span>Lifetime</span>
+                    <strong id="kpiLifetimeTokens">0 🪙</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Smart Resume / Up Next Card -->
+          <article class="card upnext-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow" id="dashUpNextEyebrow">Up Next in Free Track</span>
+                <h2 class="card-title-sm" id="dashUpNextTitle">Loading next lecture...</h2>
+              </div>
+              <span class="module-chip" id="dashUpNextSubjectChip">Network Theory</span>
+            </div>
+            <p class="upnext-meta" id="dashUpNextMeta">Lecture #1 · 1:41:22</p>
+            <div class="upnext-actions">
+              <button type="button" id="dashUpNextOpenBtn" class="btn btn-primary btn-sm">Open Lecture →</button>
+              <button type="button" id="dashUpNextPlayerBtn" class="btn btn-secondary btn-sm">▶ Quick Player</button>
+              <button type="button" id="dashUpNextCompleteBtn" class="btn btn-emerald btn-sm">✓ Mark Done (+15 🪙)</button>
+            </div>
+          </article>
+
+          <!-- Next Milestone & Streak Spotlight -->
+          <article class="card milestone-spotlight-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Streak &amp; Token Boost</span>
+                <h2 class="card-title-sm" id="spotlightTitle">Next Milestone: 3-Day Spark</h2>
+              </div>
+              <span class="token-chip" id="spotlightRewardBadge">+30 🪙</span>
+            </div>
+            <p class="spotlight-desc" id="spotlightDesc">Study today to earn +10 🪙 daily streak tokens and progress toward 1-week, 2-week, and 1-month rewards.</p>
+            <div class="spotlight-bar-wrap">
+              <div class="progress-bar-track sm">
+                <div class="progress-bar-fill amber" id="spotlightBarFill" style="width: 0%"></div>
+              </div>
+              <span class="mono-sm" id="spotlightProgressText">0 / 3 days</span>
+            </div>
+            <div class="spotlight-actions">
+              <button type="button" id="dashLogStudyBtn" class="btn btn-amber btn-sm">+ Log Today's Study (+10 🪙)</button>
+              <button type="button" id="dashViewRewardsBtn" class="btn btn-ghost btn-sm">All Milestones →</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Subject Mastery Visual Chart -->
+        <section class="card chart-card" aria-label="Subject mastery graphics">
+          <div class="section-header compact">
+            <div>
+              <span class="eyebrow">Visual Analytics</span>
+              <h2>GATE Subject Mastery &amp; Unlock Status</h2>
+            </div>
+            <div class="chart-legend">
+              <span><i class="dot unlocked"></i> Free / Unlocked</span>
+              <span><i class="dot locked"></i> Locked (Unlock with 🪙)</span>
+            </div>
+          </div>
+          <div id="subjectMasteryChart" class="mastery-chart"></div>
+        </section>
+
+        <!-- All 12 Subjects Grid -->
+        <section class="subjects-section" aria-label="All GATE subjects">
+          <div class="section-header">
+            <div>
+              <h2>GATE EC &amp; IN Subjects</h2>
+              <p class="section-sub">Network Theory, Signals &amp; Systems, Maths, and General Aptitude start free. Earn tokens from lectures, streaks, and practice questions to unlock remaining subjects.</p>
+            </div>
+          </div>
+          <div id="subjectsGrid" class="subjects-grid"></div>
+        </section>
+      </section>
+
+      <!-- ================= TAB 2: VIDEO LECTURES ================= -->
+      <section id="tab-lectures" class="tab-panel" hidden aria-label="GATE Video Lectures">
+        <div id="subjectPillsBar" class="subject-pills-bar"></div>
+        <div id="lectureWorkspace"></div>
+      </section>
+
+      <!-- ================= TAB 3: PRACTICE & PYQS ================= -->
+      <section id="tab-practice" class="tab-panel" hidden aria-label="Practice and PYQs">
+        <div class="practice-layout">
+          <div class="card practice-header-card">
+            <div>
+              <span class="eyebrow">Practice &amp; PYQ Arena</span>
+              <h2>Solve Questions &amp; Log PYQs for Tokens</h2>
+              <p class="section-sub">Each built-in GATE practice question solved correctly awards <strong>+10 🪙</strong>. Checking off topic PYQ sets from Testbook / IndiaBix awards <strong>+25 🪙</strong>.</p>
+            </div>
+            <div class="practice-external-links">
+              <a href="https://www.indiabix.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">IndiaBix Aptitude ↗</a>
+              <a href="https://testbook.com/gate/previous-year-papers" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Testbook GATE PYQs ↗</a>
+            </div>
+          </div>
+
+          <div class="practice-split">
+            <!-- Left: Built-in Question Arena -->
+            <div class="practice-col">
+              <div class="subpanel-bar">
+                <h3>Built-in GATE Practice Quiz (+10 🪙 each)</h3>
+                <select id="quizSubjectFilter" aria-label="Filter questions by subject"></select>
+              </div>
+              <div id="quizContainer" class="quiz-list"></div>
+            </div>
+
+            <!-- Right: Topic PYQ Sets + Mock Test Tracker -->
+            <div class="practice-col">
+              <div class="card">
+                <div class="subpanel-bar">
+                  <h3>Topic PYQ Sets (+25 🪙 each)</h3>
+                </div>
+                <div id="pyqChecklistContainer" class="pyq-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="subpanel-bar">
+                  <h3>Mock Test Series Log</h3>
+                  <span class="mono-sm">Target: Oct–Nov</span>
+                </div>
+                <p class="section-sub">Document advice: Buy <strong>Made Easy</strong> (must buy), plus <strong>ACE</strong>, <strong>GATE Academy</strong>, or <strong>Unacademy</strong> for subject &amp; full mocks.</p>
+                <form id="mockForm" class="mock-form">
+                  <input id="mockTitleInput" type="text" placeholder="Test name (e.g., Network Subject Test 1)" required />
+                  <div class="mock-form-row">
+                    <select id="mockSeriesSelect">
+                      <option value="Made Easy">Made Easy</option>
+                      <option value="ACE Academy">ACE Academy</option>
+                      <option value="GATE Academy">GATE Academy</option>
+                      <option value="Unacademy">Unacademy</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <input id="mockScoreInput" type="text" placeholder="Score (e.g., 21/25)" required />
+                    <button type="submit" class="btn btn-primary btn-sm">+ Log Mock</button>
+                  </div>
+                </form>
+                <div id="mockLogList" class="mock-log-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: ROADMAP & RESOURCES ================= -->
+      <section id="tab-roadmap" class="tab-panel" hidden aria-label="Roadmap and Word Document Resources">
+        <div id="roadmapContainer" class="roadmap-container"></div>
+      </section>
+
+      <!-- ================= TAB 5: REWARDS & MILESTONES ================= -->
+      <section id="tab-rewards" class="tab-panel" hidden aria-label="Rewards and Milestones">
+        <div id="rewardsContainer" class="rewards-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Corner Credit -->
+  <div class="made-by-corner" aria-label="Site attribution">
+    Website made by <strong>Chaitanya</strong>
+  </div>
+
+  <!-- ================= STREAK & HEATMAP MODAL ================= -->
+  <dialog id="streakModal" class="modal modal-wide">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Streak &amp; Consistency</span>
+          <h3>Daily Streak Tracker &amp; 16-Week Heatmap</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="streakModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="streak-modal-stats">
+          <div class="streak-stat-box">
+            <span>Current Streak</span>
+            <strong id="modalCurrentStreak">0 days</strong>
+          </div>
+          <div class="streak-stat-box">
+            <span>Best Streak</span>
+            <strong id="modalBestStreak">0 days</strong>
+          </div>
+          <div class="streak-stat-box">
+            <span>Active Days</span>
+            <strong id="modalActiveDays">0 days</strong>
+          </div>
+          <div class="streak-stat-box">
+            <span>Today Studied</span>
+            <strong id="modalTodayMins">0 min</strong>
+          </div>
+        </div>
+
+        <div id="modalStreakBanner" class="streak-status-banner">
+          Complete a lecture, solve practice questions, or log study today to earn +10 🪙 daily streak tokens.
+        </div>
+
+        <div class="heatmap-section">
+          <div class="heatmap-header">
+            <span>16-Week Study Activity</span>
+            <span class="heatmap-legend">
+              Less
+              <i class="hm-cell level-0"></i>
+              <i class="hm-cell level-1"></i>
+              <i class="hm-cell level-2"></i>
+              <i class="hm-cell level-3"></i>
+              More
+            </span>
+          </div>
+          <div id="heatmapGrid" class="heatmap-grid"></div>
+          <div id="heatmapDetails" class="heatmap-tooltip">Hover or click any day square to inspect activity.</div>
+        </div>
+
+        <form id="studyForm" class="study-checkin-form">
+          <h4>Log Today's Study / Revision Session (+10 🪙 streak bonus)</h4>
+          <div class="study-form-grid">
+            <label class="field">
+              <span>Revision / Practice Minutes</span>
+              <input type="number" id="studyMinutesInput" min="0" max="720" step="5" value="45" />
+            </label>
+            <label class="field">
+              <span>What did you study?</span>
+              <input type="text" id="studyNoteInput" placeholder="e.g., Network Nodal PYQs + 2 videos" />
+            </label>
+          </div>
+          <div class="study-form-actions">
+            <button type="button" id="removeTodayCheckinBtn" class="btn btn-danger-ghost btn-sm" hidden>Clear Today's Manual Log</button>
+            <button type="submit" class="btn btn-amber btn-sm">Save Today's Study ✓</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= BACKUP & GOAL MODAL ================= -->
+  <dialog id="backupModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Data &amp; Settings</span>
+          <h3>Backup, Restore &amp; Streak Goal</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="backupModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Daily Streak Requirement</span>
+          <select id="dailyGoalSelect">
+            <option value="any">Any study activity (lecture, quiz, PYQ, or check-in)</option>
+            <option value="30">At least 30 minutes studied</option>
+            <option value="60">At least 60 minutes studied</option>
+            <option value="lecture">At least 1 full lecture completed</option>
+          </select>
+        </label>
+        <p class="modal-hint">All progress, tokens, milestones, and unlocked subjects save automatically in localStorage.</p>
+        <div class="backup-actions-grid">
+          <button id="exportJsonBtn" class="btn btn-primary" type="button">↓ Export Backup (.json)</button>
+          <label class="btn btn-secondary file-upload-btn">
+            ↑ Import Backup (.json)
+            <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+        <div class="danger-zone">
+          <div>
+            <strong>Reset All Progress</strong>
+            <p class="modal-hint">Resets lectures, tokens, streaks, and re-locks paid subjects.</p>
+          </div>
+          <button id="resetAllBtn" class="btn btn-danger-ghost btn-sm" type="button">Reset Data</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= VIDEO PLAYER MODAL ================= -->
+  <dialog id="playerModal" class="modal modal-wide">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="playerModalEyebrow">Lecture</span>
+          <h3 id="playerModalTitle">Lecture Title</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="playerModal" aria-label="Close player">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="player-frame-wrap" id="playerFrameWrap"></div>
+        <div class="player-controls-bar">
+          <div class="player-partial-group">
+            <label for="playerWatchedMin">Watched min:</label>
+            <input type="number" id="playerWatchedMin" min="0" step="1" />
+            <span id="playerTotalMinLabel">/ 0 min</span>
+            <button type="button" id="playerSaveMinBtn" class="btn btn-secondary btn-sm">Update</button>
+          </div>
+          <div class="player-action-btns">
+            <button type="button" id="playerRevisionBtn" class="btn btn-ghost btn-sm">☆ Revise</button>
+            <button type="button" id="playerCompleteBtn" class="btn btn-emerald btn-sm">✓ Mark Done (+15 🪙)</button>
+            <a id="playerYoutubeLink" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open External ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="subjects-data.js"></script>
+  <script src="questions-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
