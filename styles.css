@@ -101,6 +101,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
   height: 320px;
 }
 
+.login-wave-svg path {
+  animation: waveDrift 9s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.login-wave-svg path:nth-child(2) {
+  animation-duration: 12s;
+  animation-direction: alternate-reverse;
+}
+
 .login-card {
   position: relative;
   z-index: 2;
@@ -111,10 +121,41 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-radius: 20px;
   padding: 32px 28px;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  animation: loginCardEnter 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.26s ease, opacity 0.26s ease;
+}
+
+.login-gate.unlocking .login-card {
+  opacity: 0;
+  transform: scale(1.04) translateY(-12px);
+}
+
+.login-gate.unlocking {
+  opacity: 0;
+  transition: opacity 0.26s ease;
 }
 
 .login-card.shake {
   animation: shakeX 0.35s ease;
+}
+
+#appMain.app-entering {
+  animation: appReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes waveDrift {
+  0% { transform: translateY(-6px) scaleX(1.01); }
+  100% { transform: translateY(8px) scaleX(1.04); }
+}
+
+@keyframes loginCardEnter {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes appReveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes shakeX {
@@ -342,12 +383,22 @@ html[data-theme="light"] .topbar {
   border: 1px solid var(--border-strong);
   background: var(--bg-subtle);
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.15s ease;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, box-shadow 0.2s ease;
 }
 
 .hud-pill:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   border-color: var(--accent);
+}
+
+.hud-pill.hud-bump {
+  animation: hudBump 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes hudBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.13); box-shadow: 0 0 18px rgba(245, 158, 11, 0.35); }
+  100% { transform: scale(1); }
 }
 
 .hud-pill.streak-hud.active {
@@ -905,6 +956,7 @@ html[data-theme="light"] .topbar {
 .lecture-left { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; }
 
 .check-btn {
+  position: relative;
   width: 24px;
   height: 24px;
   margin-top: 2px;
@@ -917,9 +969,54 @@ html[data-theme="light"] .topbar {
   flex-shrink: 0;
   font-weight: 700;
   color: transparent;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, color 0.15s ease;
 }
+.check-btn:hover { transform: scale(1.08); border-color: var(--emerald); }
+.check-btn:active { transform: scale(0.9); }
 .check-btn.completed { background: var(--emerald); border-color: var(--emerald); color: #052016; }
 .check-btn.in-progress { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+.check-btn.just-ticked {
+  animation: tickPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.check-btn.just-ticked::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 10px;
+  border: 2px solid var(--emerald);
+  animation: tickRipple 0.52s ease-out forwards;
+  pointer-events: none;
+}
+
+.lecture-row, .pyq-item {
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lecture-row:hover {
+  background: rgba(56, 189, 248, 0.03);
+}
+
+.lecture-row.just-completed, .pyq-item.just-completed {
+  animation: rowCelebrate 0.7s ease-out;
+}
+
+@keyframes tickPop {
+  0% { transform: scale(0.75); }
+  55% { transform: scale(1.26); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tickRipple {
+  0% { opacity: 0.9; transform: scale(0.85); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes rowCelebrate {
+  0% { background: rgba(16, 185, 129, 0.22); }
+  100% { background: rgba(16, 185, 129, 0.04); }
+}
 
 .lecture-index { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-faint); margin-top: 3px; min-width: 28px; }
 .lecture-info { min-width: 0; flex: 1; }
@@ -1206,11 +1303,127 @@ html[data-theme="light"] .made-by-corner {
   font-weight: 600;
   box-shadow: var(--shadow);
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(14px) scale(0.95);
   pointer-events: none;
-  transition: all 0.2s ease;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
 }
-.toast.show { opacity: 1; transform: translateY(0); }
+.toast.show { opacity: 1; transform: translateY(0) scale(1); }
+.toast.is-reward { border-color: rgba(245, 158, 11, 0.55); box-shadow: 0 12px 32px rgba(245, 158, 11, 0.18); }
+
+/* ================= SLIDE, CARD & REWARD ANIMATIONS ================= */
+.tab-panel.tab-animating {
+  animation: tabSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tab-panel.tab-animating .hero-grid > .card,
+.tab-panel.tab-animating .subject-card,
+.tab-panel.tab-animating .milestone-card,
+.tab-panel.tab-animating .quiz-card,
+.tab-panel.tab-animating .wbar-col {
+  animation: cardStaggerIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tab-panel.tab-animating .subject-card:nth-child(2),
+.tab-panel.tab-animating .milestone-card:nth-child(2),
+.tab-panel.tab-animating .wbar-col:nth-child(2) { animation-delay: 25ms; }
+.tab-panel.tab-animating .subject-card:nth-child(3),
+.tab-panel.tab-animating .milestone-card:nth-child(3),
+.tab-panel.tab-animating .wbar-col:nth-child(3) { animation-delay: 50ms; }
+.tab-panel.tab-animating .subject-card:nth-child(4),
+.tab-panel.tab-animating .milestone-card:nth-child(4),
+.tab-panel.tab-animating .wbar-col:nth-child(4) { animation-delay: 75ms; }
+.tab-panel.tab-animating .subject-card:nth-child(5),
+.tab-panel.tab-animating .milestone-card:nth-child(5),
+.tab-panel.tab-animating .wbar-col:nth-child(5) { animation-delay: 100ms; }
+.tab-panel.tab-animating .subject-card:nth-child(6),
+.tab-panel.tab-animating .milestone-card:nth-child(6),
+.tab-panel.tab-animating .wbar-col:nth-child(6) { animation-delay: 125ms; }
+.tab-panel.tab-animating .subject-card:nth-child(n+7),
+.tab-panel.tab-animating .milestone-card:nth-child(n+7),
+.tab-panel.tab-animating .wbar-col:nth-child(n+7) { animation-delay: 150ms; }
+
+.subject-card, .milestone-card, .quiz-card {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subject-card:hover, .milestone-card:hover, .quiz-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.lecture-drawer, .quiz-explanation {
+  animation: drawerSlideDown 0.22s ease-out both;
+}
+
+dialog.modal[open] .modal-card {
+  animation: modalZoomIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+dialog.modal[open]::backdrop {
+  animation: fadeBackdrop 0.2s ease both;
+}
+
+.quiz-opt-btn {
+  transition: transform 0.14s ease, border-color 0.15s ease, background 0.18s ease;
+}
+.quiz-opt-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.quiz-opt-btn.just-correct { animation: tickPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.quiz-opt-btn.just-wrong { animation: shakeX 0.32s ease; }
+
+.floating-token-pop {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--amber);
+  background: rgba(15, 22, 36, 0.92);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+  animation: tokenFloatUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tabSlideIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cardStaggerIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes drawerSlideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalZoomIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fadeBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tokenFloatUp {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -10px) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 /* ================= SUBJECT WISE WEIGHTAGE ================= */
 .weightage-container { display: flex; flex-direction: column; gap: 16px; }

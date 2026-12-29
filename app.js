@@ -294,7 +294,12 @@
     openDrawers: new Set(),
     quizSubjectFilter: "all",
     weightageSort: "table",
-    activePlayer: null
+    activePlayer: null,
+    justTickedKey: null,
+    justTickedPyqId: null,
+    justAnsweredQId: null,
+    lastWallet: state.walletTokens,
+    lastStreak: null
   };
 
   function saveState() {
@@ -458,7 +463,19 @@
   }
 
   // ---------- Lecture & Practice Mutations ----------
-  function markLectureCompleted(subjectId, trackId, index) {
+  function spawnFloatingToken(anchorEl, text) {
+    if (!anchorEl || typeof anchorEl.getBoundingClientRect !== "function") return;
+    const rect = anchorEl.getBoundingClientRect();
+    const pop = document.createElement("div");
+    pop.className = "floating-token-pop";
+    pop.textContent = text;
+    pop.style.left = `${rect.left + rect.width / 2}px`;
+    pop.style.top = `${Math.max(18, rect.top - 4)}px`;
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 920);
+  }
+
+  function markLectureCompleted(subjectId, trackId, index, anchorEl) {
     if (!isSubjectUnlocked(subjectId)) {
       showToast("Unlock this subject first using tokens.");
       return;
@@ -489,16 +506,22 @@
     }
 
     let msg = `Completed #${index}`;
+    let earnedHere = 0;
     if (!state.awarded.videos[k]) {
       state.awarded.videos[k] = true;
       addTokens(TOKENS_PER_VIDEO, `Completed ${SUBJECT_BY_ID.get(subjectId).shortName} #${index}`);
+      earnedHere = TOKENS_PER_VIDEO;
       msg = `Completed #${index} (+${TOKENS_PER_VIDEO} 🪙)`;
     }
 
     const bonusMsgs = evaluateMilestonesAndTokens();
+    ui.justTickedKey = k;
     saveState();
     render();
-    showToast(bonusMsgs.length ? `${msg} · ${bonusMsgs[0]}` : msg);
+    if (earnedHere > 0) {
+      spawnFloatingToken(anchorEl || document.getElementById("topTokensBtn"), `+${earnedHere} 🪙`);
+    }
+    showToast(bonusMsgs.length ? `${msg} · ${bonusMsgs[0]}` : msg, earnedHere > 0 || bonusMsgs.length > 0);
   }
 
   function uncompleteLecture(subjectId, trackId, index) {
@@ -517,12 +540,12 @@
     showToast(`Marked #${index} as remaining`);
   }
 
-  function toggleLectureCompletion(subjectId, trackId, index) {
+  function toggleLectureCompletion(subjectId, trackId, index, anchorEl) {
     const k = videoKey(subjectId, trackId, index);
     if (getLectureState(k).status === "completed") {
       uncompleteLecture(subjectId, trackId, index);
     } else {
-      markLectureCompleted(subjectId, trackId, index);
+      markLectureCompleted(subjectId, trackId, index, anchorEl);
     }
   }
 
@@ -584,7 +607,7 @@
     if (btn) btn.classList.toggle("has-note", lec.note.trim().length > 0);
   }
 
-  function answerPracticeQuestion(qId, optionIdx) {
+  function answerPracticeQuestion(qId, optionIdx, anchorEl) {
     const q = QUESTION_BY_ID.get(qId);
     if (!q) return;
     if (!isSubjectUnlocked(q.subjectId)) {
@@ -600,19 +623,25 @@
     todayEntry.quizzesSolved += 1;
 
     let msg = isCorrect ? "Correct!" : "Review the step-by-step explanation below.";
+    let earnedHere = 0;
     if (isCorrect && !state.awarded.questions[qId]) {
       state.awarded.questions[qId] = true;
       addTokens(TOKENS_PER_QUESTION, `Solved Q: ${q.topic}`);
+      earnedHere = TOKENS_PER_QUESTION;
       msg = `Correct! +${TOKENS_PER_QUESTION} 🪙`;
     }
 
     const bonusMsgs = evaluateMilestonesAndTokens();
+    ui.justAnsweredQId = qId;
     saveState();
     render();
-    showToast(bonusMsgs.length ? `${msg} · ${bonusMsgs[0]}` : msg);
+    if (earnedHere > 0) {
+      spawnFloatingToken(anchorEl || document.getElementById("topTokensBtn"), `+${earnedHere} 🪙`);
+    }
+    showToast(bonusMsgs.length ? `${msg} · ${bonusMsgs[0]}` : msg, earnedHere > 0 || bonusMsgs.length > 0);
   }
 
-  function togglePyqSet(subjectId, pyqId, title) {
+  function togglePyqSet(subjectId, pyqId, title, anchorEl) {
     if (!isSubjectUnlocked(subjectId)) {
       showToast("Unlock this subject first.");
       return;
@@ -623,15 +652,21 @@
       const todayEntry = ensureActivityDay(toLocalDateKey());
       todayEntry.pyqsDone += 1;
       let msg = "PYQ set completed";
+      let earnedHere = 0;
       if (!state.awarded.pyqSets[pyqId]) {
         state.awarded.pyqSets[pyqId] = true;
         addTokens(TOKENS_PER_PYQ_SET, `PYQ Set: ${title.slice(0, 42)}`);
+        earnedHere = TOKENS_PER_PYQ_SET;
         msg = `PYQ Set Done (+${TOKENS_PER_PYQ_SET} 🪙)`;
       }
       const bonusMsgs = evaluateMilestonesAndTokens();
+      ui.justTickedPyqId = pyqId;
       saveState();
       render();
-      showToast(bonusMsgs.length ? `${msg} · ${bonusMsgs[0]}` : msg);
+      if (earnedHere > 0) {
+        spawnFloatingToken(anchorEl || document.getElementById("topTokensBtn"), `+${earnedHere} 🪙`);
+      }
+      showToast(bonusMsgs.length ? `${msg} · ${bonusMsgs[0]}` : msg, earnedHere > 0 || bonusMsgs.length > 0);
     } else {
       delete state.pyqCompleted[pyqId];
       saveState();
@@ -812,13 +847,31 @@
     if (icon) icon.textContent = state.theme === "dark" ? "☀️" : "🌙";
   }
 
+  function pulseHudEl(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove("hud-bump");
+    void el.offsetWidth;
+    el.classList.add("hud-bump");
+  }
+
   function renderTopHud(streakStats) {
+    const streakBtn = document.getElementById("topStreakBtn");
     document.getElementById("topStreakCount").textContent = `${streakStats.currentStreak}d`;
     document.getElementById("topStreakLabel").textContent = streakStats.todayDone ? "Active ✓" : "Streak";
-    document.getElementById("topStreakBtn").classList.toggle("active", streakStats.currentStreak > 0);
+    streakBtn.classList.toggle("active", streakStats.currentStreak > 0);
     document.getElementById("topTokenCount").textContent = String(state.walletTokens);
     document.getElementById("speedSelect").value = String(state.speed);
     document.getElementById("dailyGoalSelect").value = state.dailyGoal;
+
+    if (ui.lastStreak !== null && streakStats.currentStreak > ui.lastStreak) {
+      pulseHudEl("topStreakBtn");
+    }
+    if (state.walletTokens > ui.lastWallet) {
+      pulseHudEl("topTokensBtn");
+    }
+    ui.lastStreak = streakStats.currentStreak;
+    ui.lastWallet = state.walletTokens;
   }
 
   function renderDashboard(overall, streakStats) {
@@ -856,7 +909,7 @@
         switchTab("lectures");
       };
       playerBtn.onclick = () => openPlayerModal(up.subject.id, up.track.id, up.video.index);
-      doneBtn.onclick = () => markLectureCompleted(up.subject.id, up.track.id, up.video.index);
+      doneBtn.onclick = () => markLectureCompleted(up.subject.id, up.track.id, up.video.index, doneBtn);
     } else {
       upTitle.textContent = "All unlocked tracks completed!";
       upChip.textContent = "Ready";
@@ -1011,13 +1064,14 @@
           const extUrl = buildVideoExternalUrl(track, v);
           const speedTime = state.speed !== 1 ? ` · ${formatHoursMinutes(v.durationSeconds / state.speed)} at ${state.speed}×` : "";
 
+          const justTicked = ui.justTickedKey === k;
           return `
-            <div class="lecture-row${isDone ? " is-completed" : ""}">
+            <div class="lecture-row${isDone ? " is-completed" : ""}${justTicked ? " just-completed" : ""}">
               <div class="lecture-main">
                 <div class="lecture-left">
                   <button
                     type="button"
-                    class="check-btn ${isDone ? "completed" : isInProg ? "in-progress" : ""}"
+                    class="check-btn ${isDone ? "completed" : isInProg ? "in-progress" : ""}${justTicked ? " just-ticked" : ""}"
                     data-toggle-lec="${escapeHtml(k)}"
                     title="${isDone ? "Mark remaining" : `Mark completed (+${TOKENS_PER_VIDEO} 🪙 first time)`}"
                   >${isDone ? "✓" : isInProg ? "•" : ""}</button>
@@ -1116,9 +1170,10 @@
           <div class="quiz-options">
             ${q.options.map((opt, idx) => {
               let cls = "quiz-opt-btn";
+              const justAns = ui.justAnsweredQId === q.id;
               if (ans) {
-                if (idx === q.answerIndex) cls += " correct";
-                else if (idx === ans.selectedIndex && !ans.correct) cls += " wrong";
+                if (idx === q.answerIndex) cls += justAns && ans.correct ? " correct just-correct" : " correct";
+                else if (idx === ans.selectedIndex && !ans.correct) cls += justAns ? " wrong just-wrong" : " wrong";
               }
               return `<button type="button" class="${cls}" data-answer-q="${q.id}" data-opt-idx="${idx}" ${unlocked ? "" : "disabled"}>${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</button>`;
             }).join("")}
@@ -1138,12 +1193,13 @@
     pyqEl.innerHTML = allPyqs.map((item) => {
       const unlocked = isSubjectUnlocked(item.subject.id);
       const done = Boolean(state.pyqCompleted[item.id]);
+      const justPyq = ui.justTickedPyqId === item.id;
       return `
-        <div class="pyq-item">
+        <div class="pyq-item${justPyq ? " just-completed" : ""}">
           <div class="pyq-item-left">
             <button
               type="button"
-              class="check-btn ${done ? "completed" : ""}"
+              class="check-btn ${done ? "completed" : ""}${justPyq ? " just-ticked" : ""}"
               data-toggle-pyq="${item.id}"
               data-pyq-sub="${item.subject.id}"
               data-pyq-title="${escapeHtml(item.title)}"
@@ -1532,6 +1588,9 @@
     if (ui.activeTab === "roadmap") renderRoadmapView();
     if (ui.activeTab === "rewards") renderRewardsView(streakStats);
     if (document.getElementById("streakModal").open) renderStreakModal(streakStats);
+    ui.justTickedKey = null;
+    ui.justTickedPyqId = null;
+    ui.justAnsweredQId = null;
   }
 
   function switchTab(tabName) {
@@ -1543,6 +1602,11 @@
       const isMatch = panel.id === `tab-${tabName}`;
       panel.hidden = !isMatch;
       panel.classList.toggle("active", isMatch);
+      panel.classList.remove("tab-animating");
+      if (isMatch) {
+        void panel.offsetWidth;
+        panel.classList.add("tab-animating");
+      }
     });
     render();
   }
@@ -1587,24 +1651,42 @@
   }
 
   let toastTimer = null;
-  function showToast(message) {
+  function showToast(message, isReward = false) {
     const el = document.getElementById("toast");
     el.textContent = message;
+    el.classList.toggle("is-reward", Boolean(isReward));
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
   }
 
   // ---------- Login Gate & Event Wiring ----------
-  function showApp() {
-    document.getElementById("loginGate").hidden = true;
-    document.getElementById("appMain").hidden = false;
-    render();
+  function showApp(animate = false) {
+    const gate = document.getElementById("loginGate");
+    const appMain = document.getElementById("appMain");
+    if (animate) {
+      gate.classList.add("unlocking");
+      setTimeout(() => {
+        gate.hidden = true;
+        gate.classList.remove("unlocking");
+        appMain.hidden = false;
+        appMain.classList.add("app-entering");
+        const activePanel = document.querySelector(".tab-panel.active");
+        if (activePanel) activePanel.classList.add("tab-animating");
+        render();
+      }, 240);
+    } else {
+      gate.hidden = true;
+      appMain.hidden = false;
+      render();
+    }
   }
 
   function lockApp() {
     sessionStorage.removeItem(AUTH_SESSION_KEY);
-    document.getElementById("appMain").hidden = true;
+    const appMain = document.getElementById("appMain");
+    appMain.classList.remove("app-entering");
+    appMain.hidden = true;
     document.getElementById("loginGate").hidden = false;
     document.getElementById("passwordInput").value = "";
     document.getElementById("loginError").hidden = true;
@@ -1623,7 +1705,7 @@
       if (pwInput.value.trim() === ACCESS_PASSWORD) {
         sessionStorage.setItem(AUTH_SESSION_KEY, "1");
         pwErr.hidden = true;
-        showApp();
+        showApp(true);
       } else {
         pwErr.hidden = false;
         loginCard.classList.remove("shake");
@@ -1740,7 +1822,7 @@
       const toggleLec = e.target.closest("[data-toggle-lec]");
       if (toggleLec) {
         const [sid, tid, idxStr] = toggleLec.dataset.toggleLec.split(":");
-        toggleLectureCompletion(sid, tid, Number(idxStr));
+        toggleLectureCompletion(sid, tid, Number(idxStr), toggleLec);
         return;
       }
 
@@ -1799,12 +1881,12 @@
 
     document.getElementById("quizContainer").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-answer-q]");
-      if (btn) answerPracticeQuestion(btn.dataset.answerQ, Number(btn.dataset.optIdx));
+      if (btn) answerPracticeQuestion(btn.dataset.answerQ, Number(btn.dataset.optIdx), btn);
     });
 
     document.getElementById("pyqChecklistContainer").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-toggle-pyq]");
-      if (btn) togglePyqSet(btn.dataset.pyqSub, btn.dataset.togglePyq, btn.dataset.pyqTitle);
+      if (btn) togglePyqSet(btn.dataset.pyqSub, btn.dataset.togglePyq, btn.dataset.pyqTitle, btn);
     });
 
     document.getElementById("mockForm").addEventListener("submit", (e) => {
