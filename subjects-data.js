@@ -589,8 +589,8 @@ window.DREAM_SUBJECTS = [
     "icon": "signals",
     "unlockCost": 0,
     "free": true,
-    "recommendedPace": "5\u201316 days depending on full vs crash track",
-    "docNote": "Includes both Ankit Goyal's complete 49-lecture course and Vishal Soni's 13-lecture crash course from your guide.",
+    "recommendedPace": "16–18 days (2–3 videos/day)",
+    "docNote": "Complete 49-lecture Signals & Systems course by Ankit Goyal (EXAM DOST).",
     "tracks": [
       {
         "id": "signals_ankit",
@@ -945,110 +945,6 @@ window.DREAM_SUBJECTS = [
             "title": "Fast Fourier Transform Part-01 | Signals & Systems | GATE 2024 | Ankit Goyal | One Man Army",
             "duration": "1:33:01",
             "durationSeconds": 5581
-          }
-        ]
-      },
-      {
-        "id": "signals_vishal",
-        "label": "Signals Vishal Soni (Crash Course)",
-        "teacher": "Vishal Soni Sir",
-        "tag": "Crash Course",
-        "playlistId": "PLs5_Rtf2P2r6aPi0qUlmTPzKOoQaW0b1c",
-        "playlistTitle": "Signals & Systems | Free GATE 2021 Crash Course | By Vishal Soni Sir",
-        "url": "https://youtube.com/playlist?list=PLs5_Rtf2P2r6aPi0qUlmTPzKOoQaW0b1c",
-        "totalVideos": 13,
-        "totalSeconds": 112957,
-        "videos": [
-          {
-            "index": 1,
-            "videoId": "Is_s25KOnek",
-            "title": "Basics of Signal - 1 | Signal & System | Lec 1 | Free GATE 2021 Crash Course | Vishal Soni",
-            "duration": "2:54:56",
-            "durationSeconds": 10496
-          },
-          {
-            "index": 2,
-            "videoId": "XQUS_8EzBjs",
-            "title": "Signal & System | Basics of System - 2 | Lec 2 | Free GATE 2021 Crash Course",
-            "duration": "2:55:09",
-            "durationSeconds": 10509
-          },
-          {
-            "index": 3,
-            "videoId": "_dgFoeRB8oY",
-            "title": "Signal & System | Basics of System - 1 | Lec 3 | Free GATE 2021 Crash Course",
-            "duration": "2:44:03",
-            "durationSeconds": 9843
-          },
-          {
-            "index": 4,
-            "videoId": "uZeXHfc0jcU",
-            "title": "Signal & System | Basics of System - 2 | Lec 4 | Free GATE 2021 Crash Course",
-            "duration": "1:58:22",
-            "durationSeconds": 7102
-          },
-          {
-            "index": 5,
-            "videoId": "ZAVVxHmrRIY",
-            "title": "Laplace Transform & Z Transform | Signal & System | L: 7 | Marathon Session | GATE 2021| Vishal Sir",
-            "duration": "6:18:44",
-            "durationSeconds": 22724
-          },
-          {
-            "index": 6,
-            "videoId": "4-9612Ebml4",
-            "title": "Continuous Time Fourier Series | Signal & System | Lec 5 | Free GATE 2021 Crash Course | Vishal Soni",
-            "duration": "2:32:57",
-            "durationSeconds": 9177
-          },
-          {
-            "index": 7,
-            "videoId": "hT6bu5pFCy8",
-            "title": "Signal & System | Continuous Time Fourier Transform | Lec 6 | Free GATE 2021 Crash Course",
-            "duration": "2:53:00",
-            "durationSeconds": 10380
-          },
-          {
-            "index": 8,
-            "videoId": "bvGJP6_tCKY",
-            "title": "Signal & System | Laplace Transform & Z Transform | Lec 8 | Free GATE 2021 Crash Course",
-            "duration": "1:37:30",
-            "durationSeconds": 5850
-          },
-          {
-            "index": 9,
-            "videoId": "j9Fo8r-xlmg",
-            "title": "Z Transform - 1 | Signal & System | L:9 | Free GATE 2021 Crash Course | Vishal Soni",
-            "duration": "1:14:16",
-            "durationSeconds": 4456
-          },
-          {
-            "index": 10,
-            "videoId": "3YpkUIOqNts",
-            "title": "Signal & System | Z Transform - 2 | L:10 | Free GATE 2021 Crash Course",
-            "duration": "1:04:52",
-            "durationSeconds": 3892
-          },
-          {
-            "index": 11,
-            "videoId": "YM_6nsELbig",
-            "title": "Signal & System | CTFT - 1 | L:11 | Free GATE 2021 Crash Course",
-            "duration": "1:10:49",
-            "durationSeconds": 4249
-          },
-          {
-            "index": 12,
-            "videoId": "kxtJm_8BAE4",
-            "title": "Signal & System | CTFT - 2 | L:12 | Free GATE 2021 Crash Course",
-            "duration": "1:52:17",
-            "durationSeconds": 6737
-          },
-          {
-            "index": 13,
-            "videoId": "CLTYDORxpYQ",
-            "title": "Signal & System | CTFT - 3 | L:13 | Free GATE 2021 Crash Course",
-            "duration": "2:05:42",
-            "durationSeconds": 7542
           }
         ]
       }

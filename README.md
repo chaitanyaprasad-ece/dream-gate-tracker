@@ -5,7 +5,7 @@ Complete **GATE EC & IN Mastery Tracker** combining all curated video courses, a
 ## Features
 - **Password Lock Gate**: Protected on launch (`12345`) with instant session lock.
 - **All 12 GATE EC & IN Subjects**:
-  - **Free at Start**: Network Theory, Signals & Systems (Ankit Goyal Full + Vishal Soni Crash), Engineering Mathematics, General Aptitude.
+  - **Free at Start**: Network Theory, Signals & Systems (Ankit Goyal Full), Engineering Mathematics, General Aptitude.
   - **Unlockable with Tokens**: Digital Electronics, Control Systems (Ankit Goyal + Vishal Soni), EDC, Measurements (IN), Analog Electronics (Siddharth + Razavi `(p)`), Interview & Placement Prep `(p)`, Communication Systems, and EMFT.
 - **Tokens & Milestone Rewards**:
   - `+15 🪙` per completed video lecture
