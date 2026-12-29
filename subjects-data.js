@@ -1,4 +1,4 @@
-// Auto-generated from verified playlists & Dipayan Das GATE EC/IN Word document
+// Auto-generated from verified GATE EC/IN playlists & preparation guide
 window.DREAM_SUBJECTS = [
   {
     "id": "network",
@@ -3848,9 +3848,6 @@ window.DREAM_SUBJECTS = [
 ];
 
 window.DREAM_GUIDE = {
-  "author": "Dipayan Das",
-  "ranks": "AIR 29 (EC) \u00b7 AIR 24 (IN)",
-  "contact": "8927698135",
   "driveMaterialsUrl": "https://drive.google.com/drive/folders/1oG6WvrjgxF4tacWPkqWRUx18wo_QGQnH?usp=sharing",
   "driveWarning": "Download the GATE Materials folders early \u2014 shared Drive folders can get deleted later.",
   "indiaBixUrl": "https://www.indiabix.com/",
@@ -3884,4 +3881,22 @@ window.DREAM_GUIDE = {
     }
   ],
   "inBranchNote": "You don't need separate prep for GATE IN beyond EC, except Measurements (use Ankit's Marathon + GateFlix PDF + check PYQs first to spot high-weightage formulas)."
+};
+
+window.DREAM_WEIGHTAGE = {
+  "years": [2019, 2020, 2021, 2022, 2023, 2024, 2025],
+  "grandTotal": 699,
+  "totalAvg": 99.8571,
+  "rows": [
+    { "subjectId": "network", "label": "Network Theory", "shortLabel": "Network", "m1": [1, 3, 2, 2, 4, 3, 2], "m2": [2, 2, 4, 3, 1, 2, 2], "total": 49, "avg": 7.000 },
+    { "subjectId": "signals", "label": "Signals & Systems", "shortLabel": "Signals", "m1": [2, 2, 2, 3, 4, 2, 3], "m2": [3, 3, 3, 2, 4, 4, 2], "total": 60, "avg": 8.571 },
+    { "subjectId": "edc", "label": "Electronic Devices (EDC)", "shortLabel": "Electronic Dev", "m1": [4, 2, 2, 4, 3, 2, 1], "m2": [8, 5, 2, 3, 2, 5, 4], "total": 76, "avg": 10.857 },
+    { "subjectId": "analog", "label": "Analog Circuits", "shortLabel": "Analog Ckt", "m1": [1, 3, 3, 2, 2, 3, 5], "m2": [2, 4, 3, 4, 4, 3, 4], "total": 67, "avg": 9.571 },
+    { "subjectId": "digital", "label": "Digital Circuits", "shortLabel": "Digital Ckt", "m1": [3, 2, 3, 3, 4, 3, 3], "m2": [1, 3, 3, 4, 2, 4, 3], "total": 61, "avg": 8.714 },
+    { "subjectId": "control", "label": "Control Systems", "shortLabel": "Control", "m1": [2, 2, 2, 2, 1, 2, 2], "m2": [4, 3, 2, 3, 3, 3, 4], "total": 57, "avg": 8.143 },
+    { "subjectId": "comm", "label": "Communication Systems", "shortLabel": "Comm", "m1": [4, 3, 4, 2, 1, 5, 4], "m2": [4, 3, 6, 5, 5, 3, 4], "total": 83, "avg": 11.857 },
+    { "subjectId": "emft", "label": "Electromagnetics (EMFT)", "shortLabel": "EMFT", "m1": [3, 3, 2, 2, 1, 3, 0], "m2": [3, 4, 4, 2, 5, 3, 3], "total": 62, "avg": 8.857 },
+    { "subjectId": "maths", "label": "Engineering Mathematics", "shortLabel": "Eng. Math", "m1": [5, 5, 4, 5, 5, 2, 5], "m2": [3, 3, 3, 4, 4, 3, 4], "total": 79, "avg": 11.286 },
+    { "subjectId": "aptitude", "label": "General Aptitude", "shortLabel": "Aptitude", "m1": [5, 5, 5, 5, 5, 5, 5], "m2": [5, 5, 5, 5, 5, 5, 5], "total": 105, "avg": 15.000 }
+  ]
 };

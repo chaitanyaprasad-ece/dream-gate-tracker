@@ -12,6 +12,7 @@
 
   const SUBJECTS = window.DREAM_SUBJECTS || [];
   const GUIDE = window.DREAM_GUIDE || {};
+  const WEIGHTAGE = window.DREAM_WEIGHTAGE || { years: [], rows: [], grandTotal: 0, totalAvg: 0 };
   const QUESTIONS = window.DREAM_QUESTIONS || [];
 
   const SUBJECT_BY_ID = new Map(SUBJECTS.map((s) => [s.id, s]));
@@ -292,6 +293,7 @@
     lectureSearch: "",
     openDrawers: new Set(),
     quizSubjectFilter: "all",
+    weightageSort: "table",
     activePlayer: null
   };
 
@@ -1188,8 +1190,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <span class="eyebrow">From Your Shared Word Document</span>
-            <h2>GATE EC &amp; IN Strategy — ${escapeHtml(GUIDE.author)} (${escapeHtml(GUIDE.ranks)})</h2>
+            <span class="eyebrow">Preparation Guide</span>
+            <h2>GATE EC &amp; IN Strategy &amp; Study Checkpoints</h2>
           </div>
           <a href="${escapeHtml(GUIDE.driveMaterialsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">Open GATE Materials Drive ↗</a>
         </div>
@@ -1381,6 +1383,142 @@
     grid.appendChild(frag);
   }
 
+  function renderWeightageView() {
+    const el = document.getElementById("weightageContainer");
+    const years = WEIGHTAGE.years || [];
+    const baseRows = WEIGHTAGE.rows || [];
+
+    const sortedRows = [...baseRows];
+    if (ui.weightageSort === "avg_desc") {
+      sortedRows.sort((a, b) => b.avg - a.avg);
+    } else if (ui.weightageSort === "latest_desc") {
+      const yrMarks = (r) => r.m1[r.m1.length - 1] + 2 * r.m2[r.m2.length - 1];
+      sortedRows.sort((a, b) => yrMarks(b) - yrMarks(a));
+    }
+
+    const freeAvgSum = baseRows
+      .filter((r) => ["network", "signals", "maths", "aptitude"].includes(r.subjectId))
+      .reduce((acc, r) => acc + r.avg, 0);
+
+    const maxAvg = Math.max(15, ...sortedRows.map((r) => r.avg));
+    const barsHtml = sortedRows.map((r) => {
+      const pct = Math.round((r.avg / maxAvg) * 100);
+      const isHigh = r.avg >= 10;
+      return `
+        <div class="wbar-col" title="${escapeHtml(r.label)}: ${r.avg.toFixed(3)} avg marks/year (${r.total} marks over 7 years)">
+          <div class="wbar-track">
+            <span class="wbar-val">${r.avg.toFixed(2)}</span>
+            <div class="wbar-fill${isHigh ? " high-yield" : ""}" style="height:${pct}%"></div>
+          </div>
+          <span class="wbar-label">${escapeHtml(r.shortLabel)}</span>
+        </div>
+      `;
+    }).join("");
+
+    const yearHeadersTop = years.map((y) => `<th colspan="2" class="year-group">${y}</th>`).join("");
+    const yearHeadersSub = years.map(() => `<th>1M</th><th>2M</th>`).join("");
+
+    const tableRowsHtml = sortedRows.map((r) => {
+      const unlocked = isSubjectUnlocked(r.subjectId);
+      const yearCells = years.map((_, i) => `<td>${r.m1[i]}</td><td>${r.m2[i]}</td>`).join("");
+      const subBadge = unlocked
+        ? `<button type="button" class="btn btn-ghost btn-sm" data-weightage-open="${r.subjectId}" style="margin-left:6px;padding:2px 7px;font-size:0.7rem;">Study →</button>`
+        : `<span class="mono-sm" style="margin-left:6px;">🔒</span>`;
+
+      return `
+        <tr>
+          <td class="subject-col">${escapeHtml(r.label)} ${subBadge}</td>
+          ${yearCells}
+          <td class="total-col">${r.total}</td>
+          <td class="avg-col">${r.avg.toFixed(3).replace(/\.?0+$/, "")}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const colTotals = years.map((_, i) => {
+      const sum1 = baseRows.reduce((s, r) => s + r.m1[i], 0);
+      const sum2 = baseRows.reduce((s, r) => s + r.m2[i], 0);
+      return `<td>${sum1}</td><td>${sum2}</td>`;
+    }).join("");
+
+    el.innerHTML = `
+      <div class="weightage-kpis">
+        <div class="card">
+          <span class="eyebrow">Highest Overall Weightage</span>
+          <h2 style="margin:0;">General Aptitude</h2>
+          <p class="section-sub"><strong>15.00</strong> avg marks/yr (105 total across 7 yrs)</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Top Technical Subject</span>
+          <h2 style="margin:0;">Communication</h2>
+          <p class="section-sub"><strong>11.86</strong> avg marks/yr, followed by Eng. Math (<strong>11.29</strong>)</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Free Starter Share</span>
+          <h2 style="margin:0;">${freeAvgSum.toFixed(2)} Marks</h2>
+          <p class="section-sub">Free subjects (Aptitude + Maths + Signals + Network) cover ~42% of the paper!</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">7-Year Dataset Total</span>
+          <h2 style="margin:0;">${WEIGHTAGE.totalAvg} Avg</h2>
+          <p class="section-sub">${WEIGHTAGE.grandTotal} total marks analyzed across GATE 2019–2025</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Average Marks Distribution (2019–2025)</span>
+            <h2>Subject Wise Average Weightage Chart</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="chart-legend" style="margin-right:8px;">
+              <span><i class="dot" style="background:#f59e0b;"></i> High Yield (≥10 Marks)</span>
+              <span><i class="dot" style="background:#38bdf8;"></i> Core Subject</span>
+            </span>
+            <select id="weightageSortSelect" class="btn btn-secondary btn-sm" aria-label="Sort weightage">
+              <option value="table" ${ui.weightageSort === "table" ? "selected" : ""}>Sort: Standard Order</option>
+              <option value="avg_desc" ${ui.weightageSort === "avg_desc" ? "selected" : ""}>Sort: Highest Avg Marks</option>
+              <option value="latest_desc" ${ui.weightageSort === "latest_desc" ? "selected" : ""}>Sort: Highest 2025 Marks</option>
+            </select>
+          </div>
+        </div>
+        <div class="weightage-bars-chart">${barsHtml}</div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Question Count Breakdown (1M &amp; 2M Questions)</span>
+            <h2>GATE EC Subject Wise Weightage (2019 – 2025)</h2>
+          </div>
+        </div>
+        <div class="weightage-table-wrap">
+          <table class="weightage-table">
+            <thead>
+              <tr>
+                <th rowspan="2" class="sub-col">Subject</th>
+                ${yearHeadersTop}
+                <th rowspan="2">Total Marks</th>
+                <th rowspan="2">AVG / Yr</th>
+              </tr>
+              <tr>${yearHeadersSub}</tr>
+            </thead>
+            <tbody>${tableRowsHtml}</tbody>
+            <tfoot>
+              <tr>
+                <td class="subject-col">Total (Questions / Marks)</td>
+                ${colTotals}
+                <td class="total-col">${WEIGHTAGE.grandTotal}</td>
+                <td class="avg-col">${WEIGHTAGE.totalAvg}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
   function render() {
     applyTheme();
     const overall = computeOverallStats();
@@ -1388,6 +1526,7 @@
 
     renderTopHud(streakStats);
     if (ui.activeTab === "dashboard") renderDashboard(overall, streakStats);
+    if (ui.activeTab === "weightage") renderWeightageView();
     if (ui.activeTab === "lectures") renderLecturesView();
     if (ui.activeTab === "practice") renderPracticeView();
     if (ui.activeTab === "roadmap") renderRoadmapView();
@@ -1508,6 +1647,22 @@
 
     document.getElementById("topTokensBtn").addEventListener("click", () => switchTab("rewards"));
     document.getElementById("dashViewRewardsBtn").addEventListener("click", () => switchTab("rewards"));
+    document.getElementById("dashOpenWeightageBtn").addEventListener("click", () => switchTab("weightage"));
+
+    const weightageEl = document.getElementById("weightageContainer");
+    weightageEl.addEventListener("change", (e) => {
+      if (e.target.id === "weightageSortSelect") {
+        ui.weightageSort = e.target.value;
+        renderWeightageView();
+      }
+    });
+    weightageEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-weightage-open]");
+      if (btn) {
+        ui.selectedSubjectId = btn.dataset.weightageOpen;
+        switchTab("lectures");
+      }
+    });
 
     const openStreak = () => {
       renderStreakModal(computeStreakStats());

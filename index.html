@@ -104,6 +104,7 @@
 
         <nav id="mainNav" class="main-nav" aria-label="Primary sections">
           <button type="button" class="nav-tab active" data-tab="dashboard">Dashboard</button>
+          <button type="button" class="nav-tab" data-tab="weightage">Subject Wise Weightage</button>
           <button type="button" class="nav-tab" data-tab="lectures">Video Lectures</button>
           <button type="button" class="nav-tab" data-tab="practice">Practice &amp; PYQs</button>
           <button type="button" class="nav-tab" data-tab="roadmap">Roadmap &amp; Resources</button>
@@ -244,9 +245,10 @@
               <span class="eyebrow">Visual Analytics</span>
               <h2>GATE Subject Mastery &amp; Unlock Status</h2>
             </div>
-            <div class="chart-legend">
+            <div class="chart-legend" style="align-items:center;">
               <span><i class="dot unlocked"></i> Free / Unlocked</span>
               <span><i class="dot locked"></i> Locked (Unlock with 🪙)</span>
+              <button type="button" id="dashOpenWeightageBtn" class="btn btn-secondary btn-sm">📊 Subject Wise Weightage →</button>
             </div>
           </div>
           <div id="subjectMasteryChart" class="mastery-chart"></div>
@@ -262,6 +264,11 @@
           </div>
           <div id="subjectsGrid" class="subjects-grid"></div>
         </section>
+      </section>
+
+      <!-- ================= TAB 1B: SUBJECT WISE WEIGHTAGE ================= -->
+      <section id="tab-weightage" class="tab-panel" hidden aria-label="Subject Wise Weightage">
+        <div id="weightageContainer" class="weightage-container"></div>
       </section>
 
       <!-- ================= TAB 2: VIDEO LECTURES ================= -->
